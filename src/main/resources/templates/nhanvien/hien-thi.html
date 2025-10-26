@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Nhân Viên</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>Danh sách Nhân Viên</h1>
+    <a href="/nhan-vien/add" class="btn btn-primary mb-3">Thêm Nhân Viên</a>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Mã NV</th>
+            <th>Ngày Sinh</th>
+            <th>Giới Tính</th>
+            <th>SĐT</th>
+            <th>Chức Vụ</th>
+            <th>Trạng Thái</th>
+            <th>Hành Động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="nv : ${listNhanVien}">
+            <td th:text="${nv.id}"></td>
+            <td th:text="${nv.ten}"></td>
+            <td th:text="${nv.maNV}"></td>
+            <td th:text="${nv.ngaySinh}"></td>
+            <td th:switch="${nv.gioiTinh}">
+                <span th:case="'NAM'">Nam</span>
+                <span th:case="'NU'">Nữ</span>
+                <span th:case="'KHAC'">Khác</span>
+                <span th:case="*">${nv.gioiTinh}</span> <!-- Giá trị gốc nếu không khớp -->
+            </td>
+            <td th:text="${nv.sdt}"></td>
+            <td th:text="${nv.chucVu != null ? nv.chucVu.tenChucVu : 'N/A'}"></td>
+            <td th:switch="${nv.trangThai}">
+                <span th:case="'HOAT_DONG'">Hoạt Động</span>
+                <span th:case="'NGHI_VIEC'">Nghỉ Việc</span>
+                <span th:case="*">${nv.trangThai}</span> <!-- Giá trị gốc nếu không khớp -->
+            </td>
+            <td>
+                <a th:href="@{/nhan-vien/edit/{id}(id=${nv.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                <a th:href="@{/nhan-vien/delete/{id}(id=${nv.id})}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

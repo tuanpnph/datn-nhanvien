@@ -1,0 +1,54 @@
+<!-- src/main/resources/templates/nhanvien/form-add.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm Nhân Viên</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>Thêm Nhân Viên</h1>
+    <form th:action="@{/nhan-vien/add}" th:object="${nhanVien}" method="post">
+        <div class="form-group">
+            <label for="ten">Tên:</label>
+            <input type="text" class="form-control" id="ten" th:field="*{ten}" required>
+        </div>
+        <div class="form-group">
+            <label for="maNV">Mã NV:</label>
+            <input type="text" class="form-control" id="maNV" th:field="*{maNV}">
+        </div>
+        <div class="form-group">
+            <label for="ngaySinh">Ngày Sinh:</label>
+            <input type="date" class="form-control" id="ngaySinh" th:field="*{ngaySinh}">
+        </div>
+        <div class="form-group">
+            <label>Giới Tính:</label>
+            <select class="form-control" th:field="*{gioiTinh}">
+                <option value="NAM">Nam</option>
+                <option value="NU">Nữ</option>
+                <option value="KHAC">Khác</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sdt">SDT:</label>
+            <input type="text" class="form-control" id="sdt" th:field="*{sdt}" pattern="[0-9+]{10,12}" required>
+        </div>
+        <div class="form-group">
+            <label>Chức Vụ:</label>
+            <select class="form-control" th:field="*{chucVu.id}">
+                <option th:each="cv : ${listChucVu}" th:value="${cv.id}" th:text="${cv.tenChucVu}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Trạng Thái:</label>
+            <select class="form-control" th:field="*{trangThai}">
+                <option value="HOAT_DONG">Hoạt Động</option>
+                <option value="NGHI_VIEC">Nghỉ Việc</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Thêm</button>
+        <a href="/nhan-vien/hien-thi" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
+</body>
+</html>

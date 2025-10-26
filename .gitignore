@@ -1,0 +1,25 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs and temp
+*.log
+temp/
+tmp/
+
+# Database (nếu có file local)
+*.sql
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Application secrets (để tránh lộ password DB)
+src/main/resources/application.properties  # Nếu có pass, hoặc thay bằng *.properties nếu cần
